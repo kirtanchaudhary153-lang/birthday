@@ -1,0 +1,156 @@
+Here is the updated code! I've styled the images with soft rounded corners and a gentle shadow to match that golden hour, soft glam aesthetic. I also paired each photo with the page that fits it best (like putting the "Hamesha Forever" photo on the final page!).
+
+### Important Setup Instructions:
+
+For the photos to show up, you need to make sure the HTML file and all 5 image files are saved in the **exact same folder** on your computer.
+
+1. Create a new folder on your desktop called `Birthday_Website`.
+2. Save your 5 photos into that folder. **Make sure the filenames perfectly match** the ones in the code below (e.g., `IMG_20260603_120254_677.jpg`).
+3. Copy the code below, paste it into your text editor, save it as `birthday.html` *inside that same folder*.
+4. Double-click `birthday.html` to open it!
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        /* Golden hour & soft glam aesthetic */
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffdfc4 0%, #f5a6b0 100%);
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            cursor: pointer;
+            color: #5a3e36;
+            user-select: none;
+        }
+
+        /* Styling for the glass-like message cards */
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            max-width: 85%;
+            width: 500px;
+            max-height: 90vh; /* Keep it on screen */
+            overflow-y: auto; /* Allow scrolling if screen is too small */
+        }
+
+        /* Active class to trigger the fade in */
+        .page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Photo styling */
+        .photo {
+            max-width: 100%;
+            height: auto;
+            max-height: 280px; /* Prevents images from taking over the whole screen */
+            border-radius: 15px;
+            margin-top: 15px;
+            box-shadow: 0 8px 20px rgba(90, 62, 54, 0.15);
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: normal;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.3em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .instruction {
+            font-size: 0.9em;
+            opacity: 0.6;
+            margin-top: 20px;
+            font-style: italic;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body onclick="nextPage()">
+
+    <div class="page active" id="page1">
+        <h1>Hey there...</h1>
+        <p>I made something a little special just for you today.</p>
+        <p class="instruction">(Tap anywhere to continue)</p>
+    </div>
+
+    <div class="page" id="page2">
+        <p>Before the day gets too crazy...</p>
+        <p>I wanted to take a moment to celebrate someone truly incredible.</p>
+        <img src="IMG-20240507-WA0054 (1).jpg" class="photo" alt="Little Tan V">
+    </div>
+
+    <div class="page" id="page3">
+        <p>Someone who effortlessly brings that perfect "golden hour" warmth to everything she does.</p>
+        <img src="IMG_20260603_120254_677.jpg" class="photo" alt="Sparkling Tan V">
+    </div>
+
+    <div class="page" id="page4">
+        <p>You honestly give off the ultimate 90s movie main character energy...</p>
+        <p>And I love that about you.</p>
+        <img src="IMG_20260603_120224_438.jpg" class="photo" alt="Cool Sunglasses">
+    </div>
+
+    <div class="page" id="page5">
+        <p>Thank you for being the absolute best friend anyone could ask for.</p>
+        <p>Get ready for an amazing year ahead.</p>
+        <img src="IMG_20260603_120424_005.jpg" class="photo" alt="With Pandas">
+    </div>
+
+    <div class="page" id="page6">
+        <h1>Happy Birthday, Tan V! ✨</h1>
+        <img src="IMG_20260603_120239_684.jpg" class="photo" alt="Tan V Hamesha Forever Nd Ever">
+        <p>Let's make today unforgettable.</p>
+        <p class="instruction">(Tap to replay)</p>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 6;
+
+        function nextPage() {
+            // Hide current page
+            document.getElementById('page' + currentPage).classList.remove('active');
+            
+            // Move to next page, or loop back to start if at the end
+            if (currentPage < totalPages) {
+                currentPage++;
+            } else {
+                currentPage = 1;
+            }
+            
+            // Use a tiny timeout to allow the CSS display change to register before fading in
+            setTimeout(() => {
+                document.getElementById('page' + currentPage).classList.add('active');
+            }, 50);
+        }
+    </script>
+</body>
+</html>
+
+```
